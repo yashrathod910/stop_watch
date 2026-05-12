@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Stopwach</title>
+     <style>
+          * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+               font-family: 'Poppins', sans-serif;
+          }
+
+          body {
+               background: #3C4156;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 100vh;
+               color: white;
+          }
+
+          .container {
+               background: #21222D;
+               border-radius: 10px;
+               min-height: 350px;
+               width: 325px;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+          }
+
+          .main-div {
+               /* border: 1px solid white; */
+               border-radius: 10px;
+               font-size: 50px;
+               padding: 20px 36px;
+               margin-top: 15px;
+               color: #F95E8B;
+          }
+
+          .feature-div {
+               /* border: 1px solid white; */
+               display: grid;
+               grid-template-columns: 1fr 1fr;
+               gap: 15px;
+               margin-top: 20px;
+          }
+
+          .feature-div button {
+               border: none;
+               border-radius: 20px;
+               padding: 12px 25px;
+               margin: 0px 5px;
+               background-color: white;
+               color: black;
+               cursor: pointer;
+               font-size: 15px;
+          }
+
+          .details {
+               /* border: 2px solid #F95E8B; */
+               text-align: center;
+               /* padding: 15px; */
+               /* border-radius: 15px; */
+               margin: 15px 20px 15px 20px;
+               /* width: 270px;
+               min-height: 185px; */
+          }
+     </style>
+     </style>
+</head>
+
+<body>
+     <div class="container">
+          <div class="main-div">00:00:00</div>
+          <div class="feature-div">
+               <button id="start_btn">Start</button>
+               <button id="Reset_btn">Reset</button>
+               <button id="Stop_btn">Stop</button>
+               <button id="getTime_btn">getTime</button>
+               <button id="clearTime_btn">clearTime</button>
+          </div>
+          <!-- <hr width="100%" color="white" style="margin-top: 20px;"> -->
+          <p class="details"> </p>
+     </div>
+     <script>
+          mainDiv = document.querySelector('.main-div');
+          details = document.querySelector('.details');
+          let minutes = "00";
+          let seconds = "00";
+          let hundredsofSeconds = "00";
+          let startId;
+
+          const clearTime = () => {
+               details.innerHTML = "";
+          }
+          const getTime = () => {
+               details.innerHTML += `<p class="details">The stop time is ${mainDiv.innerText}</p>`
+          }
+          const stopTimer = () => {
+               clearInterval(startId)
+          }
+          const resetTimer = () => {
+               clearInterval(startId)
+               minutes = "00";
+               seconds = "00";
+               hundredsofSeconds = "00"
+               mainDiv.innerHTML = `${minutes}:${seconds}:${hundredsofSeconds}`
+          }
+          const startTimer = () => {
+               startId = setInterval(() => {
+                    hundredsofSeconds++;
+                    if (hundredsofSeconds === 100) {
+                         seconds++
+                         hundredsofSeconds = 0
+                         if (seconds === 60) {
+                              minutes++
+                              seconds = 0
+                              hundredsofSeconds = 0
+                              if (minutes === 60) {
+                                   resetTimer();
+                              }
+                         }
+                    }
+                    mainDiv.innerHTML = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}:${String(hundredsofSeconds).padStart(2, "0")}`
+               }, 10)
+          }
+
+          document.getElementById('start_btn').addEventListener('click', startTimer);
+          document.getElementById('Reset_btn').addEventListener('click', resetTimer);
+          document.getElementById('Stop_btn').addEventListener('click', stopTimer);
+          document.getElementById('getTime_btn').addEventListener('click', getTime);
+          document.getElementById('clearTime_btn').addEventListener('click', clearTime);
+     </script>
+</body>
+
+</html>
